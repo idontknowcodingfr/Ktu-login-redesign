@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTU Portal - Unlock Your Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #5B8DEF;
+            --primary-blue-dark: #4A7CDC;
+            --accent-green: #7FD99A;
+            --accent-green-light: #9FE8B5;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFB;
+            --text-dark: #2C3E50;
+            --text-medium: #5A6C7D;
+            --text-light: #8B9CAD;
+            --border-light: #E4EAF0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        /* Hero Section - Enhanced with Left-aligned Text */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Animated Background - Enhanced */
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .gradient-wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg,
+                    rgba(91, 141, 239, 0.3) 0%,
+                    rgba(127, 217, 154, 0.3) 50%,
+                    rgba(91, 141, 239, 0.3) 100%);
+            border-radius: 45%;
+            will-change: transform;
+        }
+
+        .gradient-wave:nth-child(1) {
+            animation: waveMove1 18s ease-in-out infinite;
+        }
+
+        .gradient-wave:nth-child(2) {
+            animation: waveMove2 22s ease-in-out infinite;
+            opacity: 0.5;
+        }
+
+        .gradient-wave:nth-child(3) {
+            animation: waveMove3 26s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes waveMove1 {
+
+            0%,
+            100% {
+                transform: translate(-50%, -75%) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(-25%, -60%) rotate(180deg);
+            }
+        }
+
+        @keyframes waveMove2 {
+
+            0%,
+            100% {
+                transform: translate(-40%, -70%) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(-30%, -55%) rotate(-180deg);
+            }
+        }
+
+        @keyframes waveMove3 {
+
+            0%,
+            100% {
+                transform: translate(-45%, -65%) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(-20%, -65%) rotate(240deg);
+            }
+        }
+
+        /* KTU Themed Floating Icons */
+        .ktu-icon {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.15;
+            animation: floatKTU 20s infinite ease-in-out;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+            will-change: transform;
+        }
+
+        .ktu-icon:nth-child(4) {
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 25s;
+        }
+
+        .ktu-icon:nth-child(5) {
+            top: 25%;
+            right: 15%;
+            animation-delay: 3s;
+            animation-duration: 22s;
+        }
+
+        .ktu-icon:nth-child(6) {
+            top: 60%;
+            left: 8%;
+            animation-delay: 6s;
+            animation-duration: 28s;
+        }
+
+        .ktu-icon:nth-child(7) {
+            top: 45%;
+            right: 12%;
+            animation-delay: 2s;
+            animation-duration: 24s;
+        }
+
+        .ktu-icon:nth-child(8) {
+            top: 75%;
+            left: 20%;
+            animation-delay: 5s;
+            animation-duration: 26s;
+        }
+
+        .ktu-icon:nth-child(9) {
+            top: 35%;
+            left: 50%;
+            animation-delay: 4s;
+            animation-duration: 23s;
+        }
+
+        .ktu-icon:nth-child(10) {
+            top: 70%;
+            right: 25%;
+            animation-delay: 1s;
+            animation-duration: 27s;
+        }
+
+        .ktu-icon:nth-child(11) {
+            top: 20%;
+            left: 35%;
+            animation-delay: 7s;
+            animation-duration: 21s;
+        }
+
+        @keyframes floatKTU {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.1;
+            }
+
+            25% {
+                transform: translateY(-60px) translateX(40px) rotate(90deg);
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(-30px) rotate(180deg);
+                opacity: 0.15;
+            }
+
+            75% {
+                transform: translateY(40px) translateX(50px) rotate(270deg);
+                opacity: 0.12;
+            }
+        }
+
+        /* Enhanced floating particles */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            will-change: transform, opacity;
+        }
+
+        .particle:nth-child(12) {
+            width: 8px;
+            height: 8px;
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(13) {
+            width: 6px;
+            height: 6px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(14) {
+            width: 10px;
+            height: 10px;
+            top: 80%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        .particle:nth-child(15) {
+            width: 5px;
+            height: 5px;
+            top: 40%;
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(16) {
+            width: 7px;
+            height: 7px;
+            top: 70%;
+            left: 15%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(17) {
+            width: 9px;
+            height: 9px;
+            top: 30%;
+            left: 50%;
+            animation-delay: 5s;
+        }
+
+        .particle:nth-child(18) {
+            width: 6px;
+            height: 6px;
+            top: 50%;
+            left: 90%;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.8;
+            }
+        }
+
+        /* Hero Content Container - Split Layout */
+        .hero-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1400px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 80px;
+        }
+
+        /* Left Side - Text Content */
+        .hero-content {
+            flex: 1;
+            color: white;
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            opacity: 0;
+            transform: translateX(-80px);
+            animation: slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Character-by-character animation for title */
+        .hero-title span {
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInChar 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-title span:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .hero-title span:nth-child(2) {
+            animation-delay: 0.45s;
+        }
+
+        .hero-title span:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        .hero-title span:nth-child(4) {
+            animation-delay: 0.55s;
+        }
+
+        .hero-title span:nth-child(5) {
+            animation-delay: 0.6s;
+        }
+
+        .hero-title span:nth-child(6) {
+            animation-delay: 0.65s;
+        }
+
+        .hero-title span:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes fadeInChar {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 48px;
+            opacity: 0;
+            transform: translateX(-60px);
+            animation: slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+            line-height: 1.6;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Right Side - Hero Image */
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            opacity: 0;
+            transform: translateX(100px) scale(0.8);
+            animation: slideInRight 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.3));
+            /* animation: heroImageFloat 6s ease-in-out infinite; */
+            transform: none !important;
+        }
+
+        @keyframes heroImageFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+
+            75% {
+                transform: translateY(-10px) rotate(-2deg);
+            }
+        }
+
+        /* Glowing effect around hero image */
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(127, 217, 154, 0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: pulseGlow 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-blue);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            opacity: 0;
+            animation: bounce 2s infinite, fadeInDelay 0.5s ease-out 1.5s forwards;
+        }
+
+        @keyframes fadeInDelay {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 32px;
+            height: 32px;
+            color: white;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Login Section - Enhanced with Robot and UFO */
+        .login-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #E8F1FF 0%, #F0F9FF 50%, #FFF9F0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Academic themed floating shapes */
+        .floating-shape {
+            position: absolute;
+            opacity: 0.08;
+            animation: gentleFloat 20s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            border-radius: 50%;
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(225deg, var(--accent-green), var(--primary-blue));
+            border-radius: 40% 60% 50% 50%;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 3s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--accent-green-light));
+            border-radius: 30% 70% 70% 30%;
+            top: 50%;
+            right: 5%;
+            animation-delay: 6s;
+        }
+
+        /* Robot Image - Left side of login */
+        .login-robot {
+            position: absolute;
+            left: 5%;
+            bottom: 10%;
+            width: 350px;
+            /* Larger robot */
+            height: auto;
+            opacity: 1;
+            /* Make visible immediately */
+            transform: translateY(0);
+            /* Default position */
+            /* animation: robotEntry 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards,
+                robotBounce 3s ease-in-out 2s infinite; */
+            filter: drop-shadow(0 15px 40px rgba(91, 141, 239, 0.3));
+            z-index: 5;
+        }
+
+        @keyframes robotEntry {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes robotBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-15px) rotate(-3deg);
+            }
+
+            75% {
+                transform: translateY(-8px) rotate(3deg);
+            }
+        }
+
+        /* UFO Image - Floating above/near robot */
+        .login-ufo {
+            position: absolute;
+            left: 8%;
+            top: 15%;
+            width: 250px;
+            /* Larger UFO */
+            height: auto;
+            opacity: 0;
+            transform: translateY(-80px) scale(0.7);
+            animation: ufoEntry 2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards,
+                ufoFloat 8s ease-in-out 2.5s infinite;
+            filter: drop-shadow(0 20px 50px rgba(91, 141, 239, 0.4));
+            z-index: 4;
+        }
+
+        @keyframes ufoEntry {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes ufoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) rotate(-5deg);
+            }
+
+            25% {
+                transform: translateY(-30px) translateX(20px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) translateX(-15px) rotate(5deg);
+            }
+
+            75% {
+                transform: translateY(-40px) translateX(10px) rotate(-3deg);
+            }
+        }
+
+        /* UFO beam effect */
+        .ufo-beam {
+            position: absolute;
+            left: 14%;
+            top: 25%;
+            width: 2px;
+            height: 150px;
+            background: linear-gradient(to bottom, rgba(127, 217, 154, 0.6), transparent);
+            opacity: 0;
+            animation: beamPulse 4s ease-in-out 3s infinite;
+            filter: blur(3px);
+            z-index: 3;
+        }
+
+        @keyframes beamPulse {
+
+            0%,
+            100% {
+                opacity: 0;
+                height: 100px;
+            }
+
+            50% {
+                opacity: 0.6;
+                height: 180px;
+            }
+        }
+
+        /* Additional academic icons */
+        .academic-icon {
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.06;
+            animation: academicFloat 25s infinite ease-in-out;
+        }
+
+        .academic-icon:nth-child(4) {
+            top: 10%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .academic-icon:nth-child(5) {
+            top: 70%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .academic-icon:nth-child(6) {
+            top: 40%;
+            left: 5%;
+            animation-delay: 8s;
+        }
+
+        @keyframes academicFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.06;
+            }
+
+            50% {
+                transform: translate(30px, -40px) rotate(15deg);
+                opacity: 0.12;
+            }
+        }
+
+        @keyframes gentleFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -30px) rotate(120deg) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg) scale(0.9);
+            }
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 420px;
+            /* Smaller width */
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-left: 100px;
+            /* Shift to right */
+            margin-left: 100px;
+            /* Shift to right */
+        }
+
+        .login-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: 32px;
+            padding: 40px 50px;
+            /* Reduced vertical padding */
+            box-shadow: 0 20px 60px rgba(91, 141, 239, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(91, 141, 239, 0.2);
+        }
+
+        .login-logo {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            /* Reduced bottom margin */
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 10px 30px rgba(91, 141, 239, 0.3);
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) scale(1);
+                box-shadow: 0 10px 30px rgba(91, 141, 239, 0.3);
+            }
+
+            50% {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 15px 40px rgba(91, 141, 239, 0.4);
+            }
+        }
+
+        .login-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-medium);
+            margin-bottom: 25px;
+            /* Reduced bottom margin */
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            /* Reduced bottom margin */
+            position: relative;
+        }
+
+        .form-label {
+            position: absolute;
+            left: 20px;
+            top: 18px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-light);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            padding: 0 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 16px;
+            background: white;
+            color: var(--text-dark);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(91, 141, 239, 0.1), 0 8px 20px rgba(91, 141, 239, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-input:focus+.form-label,
+        .form-input:not(:placeholder-shown)+.form-label {
+            top: -10px;
+            left: 16px;
+            font-size: 12px;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            transition: transform 0.3s ease;
+            padding: 4px;
+        }
+
+        .password-toggle:hover {
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .remember-me:hover {
+            color: var(--primary-blue);
+        }
+
+        .custom-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+            transition: transform 0.2s ease;
+        }
+
+        .custom-checkbox:hover {
+            transform: scale(1.1);
+        }
+
+        .forgot-password {
+            font-size: 14px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .forgot-password::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .forgot-password:hover::after {
+            width: 100%;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            color: white;
+            box-shadow: 0 8px 24px rgba(91, 141, 239, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(91, 141, 239, 0.4), 0 0 20px rgba(91, 141, 239, 0.2);
+        }
+
+        .login-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .login-btn.loading {
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-btn.loading .btn-text {
+            display: none;
+        }
+
+        .login-btn.loading .spinner {
+            display: block;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+            /* Reduced margin */
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-light);
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 16px;
+            background: white;
+            color: var(--text-dark);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(91, 141, 239, 0.15);
+        }
+
+        /* Portal Selection Section - Enhanced */
+        .portal-section {
+            padding: 120px 20px;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative elements */
+        .portal-section::before {
+            content: '{ }';
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            font-size: 120px;
+            opacity: 0.03;
+            font-weight: 700;
+            animation: codeFloat 30s infinite ease-in-out;
+        }
+
+        .portal-section::after {
+            content: '< />';
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            font-size: 120px;
+            opacity: 0.03;
+            font-weight: 700;
+            animation: codeFloat 25s infinite ease-in-out reverse;
+        }
+
+        @keyframes codeFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(20px, -30px);
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .portal-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .portal-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 28px;
+            padding: 48px 36px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+        }
+
+        .portal-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .portal-card:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .portal-card:nth-child(2) {
+            transition-delay: 0.25s;
+        }
+
+        .portal-card:nth-child(3) {
+            transition-delay: 0.4s;
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(91, 141, 239, 0.1), rgba(127, 217, 154, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .portal-card:hover::before {
+            opacity: 1;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 25px 60px rgba(91, 141, 239, 0.3);
+        }
+
+        .portal-icon {
+            font-size: 72px;
+            margin-bottom: 24px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .portal-card:hover .portal-icon {
+            transform: scale(1.2) rotate(10deg);
+            animation: iconBounce 0.6s ease;
+        }
+
+        @keyframes iconBounce {
+
+            0%,
+            100% {
+                transform: scale(1.2) rotate(10deg);
+            }
+
+            50% {
+                transform: scale(1.3) rotate(-5deg);
+            }
+        }
+
+        .portal-card-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+
+        .portal-card:hover .portal-card-title {
+            color: var(--primary-blue);
+        }
+
+        .portal-card-desc {
+            font-size: 15px;
+            color: var(--text-medium);
+            margin-bottom: 28px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .portal-card-btn {
+            padding: 14px 32px;
+            background: white;
+            color: var(--primary-blue);
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .portal-card:hover .portal-card-btn {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 8px 25px rgba(91, 141, 239, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Features Section - Enhanced */
+        .features-section {
+            padding: 120px 20px;
+            background: linear-gradient(135deg, #E8F1FF 0%, #F0F9FF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative tech icons */
+        .tech-pattern {
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.04;
+            animation: techFloat 35s infinite ease-in-out;
+        }
+
+        .tech-pattern:nth-child(1) {
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .tech-pattern:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .tech-pattern:nth-child(3) {
+            bottom: 20%;
+            left: 12%;
+            animation-delay: 10s;
+        }
+
+        @keyframes techFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(40px, -50px) rotate(180deg);
+            }
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            border: 2px solid transparent;
+            will-change: transform, opacity;
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .feature-card:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .feature-card:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .feature-card:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .feature-card:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(91, 141, 239, 0.25);
+            border-color: var(--accent-green);
+        }
+
+        .feature-icon-wrapper {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(91, 141, 239, 0.2);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .feature-card:hover .feature-icon-wrapper {
+            transform: rotate(10deg) scale(1.15);
+            box-shadow: 0 20px 45px rgba(91, 141, 239, 0.4);
+        }
+
+        .feature-icon-wrapper svg {
+            width: 45px;
+            height: 45px;
+            color: white;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon-wrapper svg {
+            transform: scale(1.1) rotate(-10deg);
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover .feature-title {
+            color: var(--primary-blue);
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        /* Footer - Enhanced */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 80px 20px 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '🎓';
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            font-size: 150px;
+            opacity: 0.03;
+            animation: footerFloat 40s infinite ease-in-out;
+        }
+
+        @keyframes footerFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(-30px, 30px) rotate(20deg);
+            }
+        }
+
+        .footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            display: inline-block;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-link::before {
+            content: '→';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-green);
+            transform: translateX(8px);
+        }
+
+        .footer-link:hover::before {
+            opacity: 1;
+            left: -15px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Navigation Bar - Enhanced */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 12px 40px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .nav-logo-img {
+            height: 60px;
+            width: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+        }
+
+        .navbar.scrolled .nav-logo-img {
+            height: 50px;
+        }
+
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-logo-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+            transition: color 0.4s ease;
+        }
+
+        .navbar.scrolled .nav-logo-title {
+            color: var(--text-dark);
+        }
+
+        .nav-logo-subtitle {
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.4s ease;
+        }
+
+        .navbar.scrolled .nav-logo-subtitle {
+            color: var(--text-medium);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .navbar.scrolled .nav-link {
+            color: var(--text-dark);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-green);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-green);
+        }
+
+        .nav-cta {
+            padding: 10px 24px;
+            background: white;
+            color: var(--primary-blue);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+        }
+
+        .navbar.scrolled .nav-cta {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(91, 141, 239, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-wrapper {
+                flex-direction: column;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .login-robot {
+                width: 200px;
+                left: 2%;
+            }
+
+            .login-ufo {
+                width: 150px;
+                left: 5%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-image {
+                max-width: 400px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .login-card {
+                padding: 40px 32px;
+            }
+
+            .login-robot {
+                display: none;
+            }
+
+            .login-ufo {
+                display: none;
+            }
+
+            .ufo-beam {
+                display: none;
+            }
+
+            .portal-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 16px 20px;
+            }
+
+            .navbar.scrolled {
+                padding: 10px 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-logo-img {
+                height: 50px;
+            }
+
+            .navbar.scrolled .nav-logo-img {
+                height: 40px;
+            }
+
+            .nav-logo-title {
+                font-size: 14px;
+            }
+
+            .nav-logo-subtitle {
+                font-size: 9px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                max-width: 300px;
+            }
+
+            .login-card {
+                padding: 32px 24px;
+            }
+        }
+
+        /* Performance optimizations */
+        .hero-background,
+        .gradient-wave,
+        .ktu-icon,
+        .particle {
+            will-change: transform;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%235B8DEF'/%3E%3Ctext x='50' y='70' font-size='50' font-weight='bold' text-anchor='middle' fill='white'%3EKTU%3C/text%3E%3C/svg%3E"
+                alt="KTU Logo" class="nav-logo-img">
+            <div class="nav-logo-text">
+                <div class="nav-logo-title">KTU Portal</div>
+                <div class="nav-logo-subtitle">Student Gateway</div>
+            </div>
+        </a>
+        <div class="nav-menu">
+            <a href="#login" class="nav-link">Login</a>
+            <a href="#portals" class="nav-link">Portals</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#login" class="nav-cta">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <div class="gradient-wave"></div>
+            <div class="gradient-wave"></div>
+            <div class="gradient-wave"></div>
+            <!-- KTU Themed Icons -->
+            <div class="ktu-icon">📚</div>
+            <div class="ktu-icon">🎓</div>
+            <div class="ktu-icon">💻</div>
+            <div class="ktu-icon">⚙️</div>
+            <div class="ktu-icon">🔬</div>
+            <div class="ktu-icon">🤖</div>
+            <div class="ktu-icon">📊</div>
+            <div class="ktu-icon">🧮</div>
+            <!-- Particles -->
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="hero-wrapper">
+            <!-- Left Side: Text Content -->
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span>U</span><span>n</span><span>l</span><span>o</span><span>c</span><span>k</span>
+                    <span>Y</span><span>o</span><span>u</span><span>r</span><br>
+                    <span>E</span><span>d</span><span>u</span><span>c</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span>
+                </h1>
+                <p class="hero-subtitle">Access your KTU portal quickly and securely. Everything you need for your
+                    academic journey in one place.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('login')">Student Login</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('portals')">Institution Login</button>
+                </div>
+            </div>
+
+            <!-- Right Side: Hero Image -->
+            <div class="hero-image-container">
+                <img src="./616bbc1d07a65b544370efe359bff1e0-removebg-preview.png" alt="Future of Education"
+                    class="hero-image">
+            </div>
+        </div>
+
+        <div class="scroll-indicator" onclick="scrollToSection('login')">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section class="login-section" id="login">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="academic-icon">📖</div>
+        <div class="academic-icon">🔬</div>
+        <div class="academic-icon">🎯</div>
+
+        <!-- Robot Image -->
+        <img src="./00898865384dc8b75e858253d500df9c-removebg-preview%201.png" alt="Educational Robot"
+            class="login-robot">
+
+        <!-- UFO Image -->
+        <img src="./5209933d99adc1f322a247af41817a45-removebg-preview.png" alt="UFO" class="login-ufo">
+
+        <!-- UFO Beam Effect -->
+        <div class="ufo-beam"></div>
+
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-logo">KTU</div>
+                <h2 class="login-title">KTU Portal Login</h2>
+                <p class="login-subtitle">Sign in to access your account</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="text" id="username" class="form-input" placeholder=" " required>
+                        <label class="form-label" for="username">Username / Register Number</label>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="password-wrapper">
+                            <input type="password" id="password" class="form-input" placeholder=" " required>
+                            <label class="form-label" for="password">Password</label>
+                            <button type="button" class="password-toggle" id="togglePassword">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" class="custom-checkbox">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span class="btn-text">Sign In</span>
+                        <div class="spinner"></div>
+                    </button>
+                </form>
+
+                <div class="divider">Or continue with</div>
+
+                <button class="social-btn">
+                    <span>🎓</span>
+                    <span>Continue with KTU Email</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal Selection Section -->
+    <section class="portal-section" id="portals">
+        <div class="section-header">
+            <h2 class="section-title">Choose Your Portal</h2>
+            <p class="section-subtitle">Select the portal that matches your role in the university</p>
+        </div>
+
+        <div class="portal-grid">
+            <div class="portal-card">
+                <div class="portal-icon">🎓</div>
+                <h3 class="portal-card-title">Student Portal</h3>
+                <p class="portal-card-desc">Access your courses, results, registration, and academic resources</p>
+                <button class="portal-card-btn">Access Portal</button>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">🏫</div>
+                <h3 class="portal-card-title">Institution Portal</h3>
+                <p class="portal-card-desc">Manage institutional data, student records, and administrative tasks</p>
+                <button class="portal-card-btn">Access Portal</button>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">🎯</div>
+                <h3 class="portal-card-title">University Portal</h3>
+                <p class="portal-card-desc">University-wide administration, policies, and governance tools</p>
+                <button class="portal-card-btn">Access Portal</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="tech-pattern">⚡</div>
+        <div class="tech-pattern">🔧</div>
+        <div class="tech-pattern">💡</div>
+
+        <div class="section-header">
+            <h2 class="section-title">Portal Features</h2>
+            <p class="section-subtitle">Everything you need for a seamless academic experience</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Check Results</h3>
+                <p class="feature-desc">View exam results instantly with detailed analytics and performance tracking</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Course Registration</h3>
+                <p class="feature-desc">Register for courses and manage your academic schedule effortlessly</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Notifications</h3>
+                <p class="feature-desc">Stay updated with important announcements and deadlines in real-time</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Help & Support</h3>
+                <p class="feature-desc">Get instant assistance and answers to all your queries 24/7</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>APJ Abdul Kalam Technological University</h3>
+                <p style="color: rgba(255,255,255,0.7); margin-top: 12px; line-height: 1.6;">
+                    Empowering students with modern, accessible technology for academic excellence.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">About KTU</a>
+                    <a href="#" class="footer-link">Admissions</a>
+                    <a href="#" class="footer-link">Examinations</a>
+                    <a href="#" class="footer-link">Student Corner</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Help Center</a>
+                    <a href="#" class="footer-link">Contact Us</a>
+                    <a href="#" class="footer-link">FAQs</a>
+                    <a href="#" class="footer-link">Technical Support</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Email: info@ktu.edu.in</a>
+                    <a href="#" class="footer-link">Phone: +91 471 2598122</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 APJ Abdul Kalam Technological University. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect with smooth transitions
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+
+            if (scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            lastScrollY = scrollY;
+        });
+
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Password toggle with animation
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Form submission with loading animation
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            loginBtn.classList.add('loading');
+
+            setTimeout(() => {
+                loginBtn.classList.remove('loading');
+                alert('✅ Login successful! Redirecting to your dashboard...');
+            }, 2000);
+        });
+
+        // Enhanced Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        const animatedElements = document.querySelectorAll(
+            '.login-container, .section-header, .portal-card, .feature-card, .footer'
+        );
+
+        animatedElements.forEach(el => observer.observe(el));
+
+        // Parallax effect on scroll for floating shapes
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const floatingShapes = document.querySelectorAll('.floating-shape');
+
+            floatingShapes.forEach((shape, index) => {
+                const speed = 0.3 + (index * 0.15);
+                const yPos = -(scrollY * speed);
+                shape.style.transform = `translateY(${yPos}px)`;
+            });
+
+            const academicIcons = document.querySelectorAll('.academic-icon');
+            academicIcons.forEach((icon, index) => {
+                const speed = 0.2 + (index * 0.1);
+                const yPos = -(scrollY * speed);
+                icon.style.transform = `translateY(${yPos}px) rotate(${scrollY * 0.05}deg)`;
+            });
+        });
+
+        // Add ripple effect to interactive elements
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const ripple = document.createElement('span');
+
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+                background: rgba(255, 255, 255, 0.5);
+                border-radius: 50%;
+                transform: scale(0);
+                animation: ripple 0.6s ease-out;
+                pointer-events: none;
+            `;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            button.style.position = 'relative';
+            button.style.overflow = 'hidden';
+            button.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        document.querySelectorAll('.btn, .login-btn, .social-btn, .portal-card-btn').forEach(button => {
+            button.addEventListener('click', createRipple);
+        });
+
+        // Smooth scroll reveal for sections
+        const revealSections = () => {
+            const sections = document.querySelectorAll('.portal-section, .features-section');
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (sectionTop < windowHeight * 0.8) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealSections);
+        revealSections(); // Initial check
+
+        // Add subtle mouse parallax to portal cards
+        document.querySelectorAll('.portal-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body>
+
+</html>
